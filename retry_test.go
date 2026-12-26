@@ -754,13 +754,12 @@ func TestParseRetryAfter(t *testing.T) {
 		resp.Header.Set("Retry-After", futureTime.Format(http.TimeFormat))
 
 		result := parseRetryAfter(resp)
-		expected := 5 * time.Second
-		// Allow larger tolerance due to HTTP-date having 1-second precision
-		// and time.Until() calculation happening after header creation
-		delta := 500 * time.Millisecond
+		// HTTP-date drops the sub-second part, so up to 1s is lost. Allow another
+		// 500ms for the time between creating the header and parsing it.
+		minDelay, maxDelay := 3500*time.Millisecond, 5*time.Second
 
-		if result < expected-delta || result > expected+delta {
-			t.Errorf("expected ~%v (±%v), got %v", expected, delta, result)
+		if result < minDelay || result > maxDelay {
+			t.Errorf("expected between %v and %v, got %v", minDelay, maxDelay, result)
 		}
 	})
 
