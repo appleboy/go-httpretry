@@ -1,7 +1,7 @@
 # Observability Performance Optimization - Design Document
 
 **Date**: 2026-02-15
-**Status**: Approved
+**Status**: Implemented in [#15](https://github.com/appleboy/go-httpretry/pull/15)
 **Author**: Claude (with user approval)
 
 ## Overview
@@ -309,4 +309,4 @@ Use Go build tags to compile out observability code.
 
 ---
 
-*This design was approved on 2026-02-15 and is ready for implementation.*
+*This design was approved on 2026-02-15 and implemented in #15.*

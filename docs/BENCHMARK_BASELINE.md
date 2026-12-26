@@ -4,6 +4,11 @@
 **Platform**: Apple M3, darwin/arm64
 **Go Version**: go1.24+
 
+> **Historical record**: these numbers were measured before the fast-path checks
+> were implemented in [#15](https://github.com/appleboy/go-httpretry/pull/15).
+> They do not describe the current code. The "After Optimization" figures are
+> estimates, not measurements.
+
 ## Executive Summary
 
 This report establishes the performance baseline for observability features (metrics, tracing, logging) before implementing optimizations.
@@ -123,7 +128,7 @@ type Client struct {
 ## Next Steps
 
 1. ✅ Establish baseline (this document)
-2. ⏭️ Implement per-component fast-path optimization
+2. ✅ Implement per-component fast-path optimization (#15)
 3. ⏭️ Run post-optimization benchmarks
 4. ⏭️ Calculate actual performance gains
 5. ⏭️ Document findings in final report

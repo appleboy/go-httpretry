@@ -262,7 +262,7 @@ func BenchmarkAttributeConstruction(b *testing.B) {
 
 // BenchmarkURLString measures the cost of req.URL.String() conversion
 func BenchmarkURLString(b *testing.B) {
-	req, _ := http.NewRequest("GET", "https://example.com/api/endpoint", nil)
+	req, _ := http.NewRequest(http.MethodGet, "https://example.com/api/endpoint", nil)
 
 	b.ResetTimer()
 	b.ReportAllocs()
